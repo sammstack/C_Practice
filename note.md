@@ -97,16 +97,16 @@ int sum = (str[0] - '0') + (str[1] - '0') + (str[2] - '0');
 > To change the caller's variable, pass its address (chapter 5).
 > Passing an array passes the address of its first element, so the function can modify the original array.
 
-> > The caller is the function that makes the call
-> > A caller's varaible belongs to the caller
-> > In function you pass value so original data cannot be changed
-> > In array you give the address so the original data can be changed
-> > A copy of an int is 4 bytes, an address is 8 byte
+> The caller is the function that makes the call
+> A caller's varaible belongs to the caller
+> In function you pass value so original data cannot be changed
+> In array you give the address so the original data can be changed
+> A copy of an int is 4 bytes, an address is 8 byte
 
 using the address needs an extra step to go and fetch the value. So:
-> > Small data (an int): copying is fine and simple.
-> > Big data (an array): passing the address is much cheaper.
-> > Need to modify the original: pass the address.
+>  Small data (an int): copying is fine and simple.
+>  Big data (an array): passing the address is much cheaper.
+>  Need to modify the original: pass the address.
 
 Function with arrays:
 
@@ -114,3 +114,14 @@ C always passes a value. When that value is a number, the function gets a copy. 
 
 const (const int arr[]), so the compiler errors if the function tries to modify it. Use it for functions that only read the array, like one that sums or prints it.
 
+A plain int argument is copied.
+An array argument passes the address of element 0. The elements are not copied.
+The function changes the caller's real array through that address.
+To get an independent array, copy it element by element yourself.
+  for (int i = 0; i < len; ++i)
+      copy[i] = original[i];
+
+	  
+>> C uses only call by value (value or address) as function gets a copy of what is passed ,Call by value and pass by value are the same thing.
+>> 
+>> no call by reference as it gets the original variable(adr&data) itself same address,different variable name. ex: a and x
