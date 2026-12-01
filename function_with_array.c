@@ -18,7 +18,11 @@ int main(void)
 //It prints 11 21 31.
 
 /*
-while loop
+while loop but its a thumb rule to use i for countdown,as using len may lose  its original value.
+Ofcourse len can be copied as its an int.
+And if you wanna use copy of an array you can go with the below:
+for (int i = 0; i < len; ++i)
+    copy[i] = original[i];
 
 void add_one(int arr[], int len)
 {
