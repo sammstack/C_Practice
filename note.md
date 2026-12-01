@@ -46,4 +46,71 @@ int sum = (str[0] - '0') + (str[1] - '0') + (str[2] - '0');
 
 1.7 Functions
 =============
-• Multi-file C programs: Put helper functions in helper.c, declare their prototypes at the top of main.c, and compile all .c files together (gcc main.c helper.c -o output) so the linker connects them.d
+• Multi-file C programs: Put helper functions in helper.c, declare their prototypes at the top of main.c, and compile all .c files together (gcc main.c helper.c -o output) so the linker connects them.
+
+> [compile time] gcc code > compiler > binary > copy of./function stored in RAM and creats a call stack while running > [runtime] OS loads in into RAM > CPU takes the control.
+
+> Whenever main() calls power(), power() is pushed onto the top of the Stack. If power() were to call another helper function multiply(), multiply() would be pushed on top of power().
+
+> Because multiply() must finish before power() can finish, and power() must finish before main() can finish, the order of function calls naturally follows a Last-In, First-Out (Stack) pattern:
+> 
+   TOP (Last In, First Out)
++----------------------------+
+
+| 3. multiply()              |  <-- Finishes & pops 1st
++----------------------------+
+
+| 2. power()                 |  <-- Finishes & pops 2nd
++----------------------------+
+
+| 1. main()                  |  <-- Finishes & pops last
++----------------------------+
+   BOTTOM (First In, Last Out)
+
+> Function Prototype (Declaration): int power(int base, int n);
+> Function Definition: int power(int base, int n) { ... } contains the code.
+
+ The Call Stack (RAM)
+
+• LIFO Memory: Functions push a private Stack Frame (local variables + return address) when called, and pop it on return.
+• Pass-by-Value: Arguments are copied—modifying parameters inside a function never changes the caller's original variables.
+• Return Value: return p; copies the result into a CPU register before releasing the Stack Frame.
+• Size Limit: Linux gives up to 8 MB per Stack (allocated in 4 KB pages as needed). Exceeding it causes a Stack Overflow (Segmentation fault).
+
+
+ Stack & Address Rules
+
+• Unclaimed, Not Wiped: Returning moves the Stack boundary up; old values remain in RAM until the next function call overwrites them.
+• Initialize Variables: New Stack memory holds random garbage values—always initialize local variables (p = 1;).
+• Address (&) Rules:
+	• Use locally / Pass DOWN (helper(&x)): Safe (caller stays alive).
+	• Return UP (return &local): Bug (callee dies, leaving a dangling pointer). Use Heap memory (malloc/free) if you must return an address.
+
+ 1.8 Arguments [Call by Value]
+ ============================
+> C passes copies, so a function can't change your original variable.
+> Doesn't use i as a counter instead use the n as counter and count down to 0 as n is just a copy of the caller's value, Same result as version 1, with one variable fewer.
+
+> Arguments are copies, stored in the function's own boxes.
+> A parameter is a local variable you can change freely.
+> Changing a parameter never affects the caller's variable.
+> To change the caller's variable, pass its address (chapter 5).
+> Passing an array passes the address of its first element, so the function can modify the original array.
+
+> > The caller is the function that makes the call
+> > A caller's varaible belongs to the caller
+> > In function you pass value so original data cannot be changed
+> > In array you give the address so the original data can be changed
+> > A copy of an int is 4 bytes, an address is 8 byte
+
+using the address needs an extra step to go and fetch the value. So:
+> > Small data (an int): copying is fine and simple.
+> > Big data (an array): passing the address is much cheaper.
+> > Need to modify the original: pass the address.
+
+Function with arrays:
+
+C always passes a value. When that value is a number, the function gets a copy. When that value is an address, the function can reach the original, because the copy of the address still points to the same house.
+
+const (const int arr[]), so the compiler errors if the function tries to modify it. Use it for functions that only read the array, like one that sums or prints it.
+
