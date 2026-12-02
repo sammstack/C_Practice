@@ -148,3 +148,12 @@ You cannot copy arrays using to = from;. You must loop through them index by ind
 
 • Step 2: from[2] is '\0'. The condition from[2] != '\0' is FALSE! The loop stops immediately without entering { } to copy '\0'.
 • Because the loop stopped early, to[2] is still empty! That is why we manually write to[i] = '\0'; after the loop.
+
+
+
+1.10
+====
+With extern, both files share ONE variable in the Data segment.
+• Written WITHOUT extern (int score;): Linker error (multiple definition).
+• Written WITH extern (extern int score;): Success! file2.c connects to file1.c's Data segment variable.
+
