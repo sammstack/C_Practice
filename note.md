@@ -122,9 +122,9 @@ To get an independent array, copy it element by element yourself.
       copy[i] = original[i];
 
 	  
->> C uses only call by value (value or address) as function gets a copy of what is passed ,Call by value and pass by value are the same thing.
+> C uses only call by value (value or address) as function gets a copy of what is passed ,Call by value and pass by value are the same thing.
 
->> no call by reference as it gets the original variable(adr&data) itself same address,different variable name. ex: a and x
+> no call by reference as it gets the original variable(adr&data) itself same address,different variable name. ex: a and x
 
 
 
@@ -139,3 +139,12 @@ If you don't save \n into the array, you just write printf("%s\n", longest); at 
 In C, you cannot copy arrays using an equals sign (longest = line; causes a compiler error) and so using the copy function.
 
 
+
+• s[i] = '\0';: Places a mandatory STOP sign at the end of the string so printf doesn't read leftover memory garbage.
+• i < lim - 1: Stops one slot early to leave room for the '\0' end marker.
+
+You cannot copy arrays using to = from;. You must loop through them index by index (to[i] = from[i]).
+
+
+• Step 2: from[2] is '\0'. The condition from[2] != '\0' is FALSE! The loop stops immediately without entering { } to copy '\0'.
+• Because the loop stopped early, to[2] is still empty! That is why we manually write to[i] = '\0'; after the loop.
