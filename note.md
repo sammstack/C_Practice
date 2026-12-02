@@ -123,16 +123,19 @@ To get an independent array, copy it element by element yourself.
 
 	  
 >> C uses only call by value (value or address) as function gets a copy of what is passed ,Call by value and pass by value are the same thing.
->> 
+
 >> no call by reference as it gets the original variable(adr&data) itself same address,different variable name. ex: a and x
 
 
 
-1.10 External variables and scope
+1.9 Character Arrays
 =================================
-.Each local variable in a function comes into
-existence only when the function is called, and disappears when the function is exited. 
-.Automatic is used to refer local variables
-.Automatic variables come and go with function invocation, they do not retain their values from one call to
-the next
-.A variable created inside one room stays locked inside—other functions cannot see or touch it.
+Each local variable in a function comes into existence only when the function is called, and disappears when the function is exited. 
+Automatic is used to refer local variables.
+Automatic variables come and go with function invocation, they do not retain their values from one call to the next.
+A variable created inside one room stays locked inside—other functions cannot see or touch it by passing arguments and returning a value.
+If you don't save \n into the array, you just write printf("%s\n", longest); at the end when printing, which is 99% alright.
+• What your forced \n sends: "Hi\n" (3 characters — password fails or size mismatches)
+In C, you cannot copy arrays using an equals sign (longest = line; causes a compiler error) and so using the copy function.
+
+
