@@ -156,4 +156,11 @@ You cannot copy arrays using to = from;. You must loop through them index by ind
 With extern, both files share ONE variable in the Data segment.
 • Written WITHOUT extern (int score;): Linker error (multiple definition).
 • Written WITH extern (extern int score;): Success! file2.c connects to file1.c's Data segment variable.
+- Variables inside functions live on the temporary Stack, while uninitialized external/global variables live in the permanent .bss segment—and extern simply points to that .bss address without taking any memory of its own.
+
+The Core Difference in One Sentence
+
+• Local / Arguments (1.9): The function has empty sockets (to, from)—you can plug in any array you want.
+• Global / extern (1.10): The variables are accessible everywhere, which forces the function to hardcode their exact names (longest, line)—making the function a one-trick pony that only works on those two arrays.
+
 
